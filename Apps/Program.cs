@@ -30,14 +30,7 @@ namespace Apps
             //BinaryTreeApp4();
             //BinaryTreeApp5();
             //BinaryTreeApp6();
-
-
-            var bst = new Binary_Search_Tree<int>(new int[] { 23, 16, 45, 3, 22, 37, 99 });
-
-            foreach (var item in bst)
-            {
-                Console.WriteLine(item);
-            }
+            //BinaryTreeApp7();
 
 
 
@@ -48,6 +41,16 @@ namespace Apps
 
 
 
+        }
+
+        private static void BinaryTreeApp7()
+        {
+            var bst = new Binary_Search_Tree<int>(new int[] { 23, 16, 45, 3, 22, 37, 99 });
+
+            foreach (var item in bst)
+            {
+                Console.WriteLine(item);
+            }
         }
 
         private static void BinaryTreeApp6()
