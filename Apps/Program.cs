@@ -1,6 +1,12 @@
-﻿using DataStructures.LinkedList.DoublyLinkedList;
+﻿using DataStructures.Stack;
+using DataStructures.LinkedList.DoublyLinkedList;
 using DataStructures.LinkedList.SinglyLinkedList;
+using DataStructures.Queue;
+using System;
 using System.Collections;
+using System.Runtime.CompilerServices;
+using DataStructures.Tree.Binary_Tree;
+using DataStructures.Tree.Binary_Search_Tree;
 
 namespace Apps
 {
@@ -16,7 +22,217 @@ namespace Apps
             //DoublyLinkedListApp1();
             //DoublyLinkedListApp2();
             //DoublyLinkedListApp3();
+            //StackApp1();
+            //QueueApp1();
+            //BinaryTreeApp1();
+            //BinaryTreeApp2();
+            //BinaryTreeApp3();
+            //BinaryTreeApp4();
+            //BinaryTreeApp5();
+            //BinaryTreeApp6();
 
+
+            var bst = new Binary_Search_Tree<int>(new int[] { 23, 16, 45, 3, 22, 37, 99 });
+
+            foreach (var item in bst)
+            {
+                Console.WriteLine(item);
+            }
+
+
+
+
+            //Stack uygulaması ile in-fix ve post-fix ifadeleri hesaplayabiliriz
+            // in-fix -> 3+5=8
+            // post-fix -> 3 5 + = 8
+
+
+
+        }
+
+        private static void BinaryTreeApp6()
+        {
+            var bst = new Binary_Search_Tree<int>(new int[] { 23, 16, 45, 3, 22, 37, 99 });
+
+            bst.Remove(bst.Root, 3);
+            bst.Remove(bst.Root, 99);
+
+
+            Console.WriteLine($"Number of leafs          : " +
+                $"{Binary_Tree<int>.NumberOfLeafs(bst.Root)}");
+
+            Console.WriteLine($"Number of full nodes     : " +
+                $"{Binary_Tree<int>.NumberOfFullNodes(bst.Root)}");
+
+            Console.WriteLine($"Number of half nodes     : " +
+                $"{Binary_Tree<int>.NumberOfHalfNodes(bst.Root)}");
+
+            new Binary_Tree<int>().PrintPaths(bst.Root);
+
+            Console.ReadKey();
+        }
+
+        private static void BinaryTreeApp5()
+        {
+            var bst = new DataStructures.Tree.Binary_Search_Tree.Binary_Search_Tree<byte>(new byte[] { 60, 40, 70, 30, 45, 60, 80, 90 });
+
+            var list1 = new Binary_Tree<byte>().InOrderRecursive(bst.Root);
+
+            var bt = new Binary_Tree<char>();
+            bt.Root = new Node<char>('F');
+            bt.Root.Left = new Node<char>('A');
+            bt.Root.Right = new Node<char>('T');
+            bt.Root.Right.Left = new Node<char>('S');
+
+
+            var list2 = bt.LevelOrderNonRecursive(bt.Root);
+
+
+            foreach (var node in list1)
+            {
+                Console.Write($"{node,-3} ");
+            }
+
+            Console.WriteLine();
+            Console.WriteLine($"Min     : {bst.FindMin(bst.Root)}");
+            Console.WriteLine($"Max     : {bst.FindMax(bst.Root)}");
+            Console.WriteLine($"Depth   : {Binary_Tree<byte>.MaxDepth(bst.Root)}");
+            Console.WriteLine($"Leafs   : {Binary_Tree<byte>.NumberOfLeafs(bst.Root)}");
+
+            foreach (var node in list2)
+            {
+                Console.Write($"{node,-3} ");
+            }
+            Console.WriteLine();
+            Console.WriteLine($"Deepest Node: {bt.DeepestNode(bt.Root)}");
+        }
+
+        private static void BinaryTreeApp4()
+        {
+            var BST = new DataStructures.Tree.Binary_Search_Tree.Binary_Search_Tree<int>(new int[] { 60, 40, 70, 20, 45, 65, 85 });
+
+            var bt = new Binary_Tree<int>();
+
+            bt.InOrderRecursive(BST.Root).ForEach(node => Console.Write($"{node,-3} "));
+
+            Console.WriteLine();
+            BST.Remove(BST.Root, 20);
+            BST.Remove(BST.Root, 40);
+            BST.Remove(BST.Root, 60);
+
+
+            bt.ClearList();
+            bt.InOrderRecursive(BST.Root).ForEach(node => Console.Write($"{node,-3} "));
+
+
+            Console.ReadKey();
+        }
+
+        private static void BinaryTreeApp3()
+        {
+            var BST = new DataStructures.Tree.Binary_Search_Tree.Binary_Search_Tree<int>(new int[] { 23, 16, 45, 3, 22, 37, 99 });
+
+            Console.WriteLine($"Minimum value : {BST.FindMin(BST.Root)}");
+            Console.WriteLine($"Maximum value : {BST.FindMax(BST.Root)}");
+            Console.WriteLine($"Minimum value : {BST.FindMin(BST.Root.Right)}");
+            Console.WriteLine($"Maximum value : {BST.FindMax(BST.Root.Left)}");
+            var keyNode = BST.Find(BST.Root, 3);
+            if (keyNode != null)
+            {
+                Console.WriteLine($"{keyNode.Value} - Left: {keyNode.Left} - Right {keyNode.Right}");
+            }
+        }
+
+        private static void BinaryTreeApp2()
+        {
+            var bt = new Binary_Tree<int>();
+            var BST = new DataStructures.Tree.Binary_Search_Tree.Binary_Search_Tree<int>(new int[] { 23, 16, 45, 3, 22, 37, 99 });
+
+            bt.InOrderNonRecursive(BST.Root).ForEach(node => Console.Write(node + " "));
+            Console.WriteLine();
+            bt.PreOrderNonRecursive(BST.Root).ForEach(node => Console.Write(node + " "));
+            Console.WriteLine();
+            bt.PostOrderNonRecursive(BST.Root).ForEach(node => Console.Write(node + " "));
+            Console.WriteLine();
+            bt.LevelOrderNonRecursive(BST.Root).ForEach(node => Console.Write(node + " "));
+
+
+
+
+            Console.ReadKey();
+        }
+
+        private static void BinaryTreeApp1()
+        {
+            var BST = new DataStructures.Tree.Binary_Search_Tree.Binary_Search_Tree<int>(new int[] { 23, 16, 45, 3, 22, 37, 99 });
+
+
+            var bt = new Binary_Tree<int>();
+
+            bt.InOrderRecursive(BST.Root)
+                .ForEach(node => Console.Write(node + " "));
+
+            bt.ClearList();
+
+            Console.WriteLine();
+
+            bt.PreOrderRecursive(BST.Root)
+                .ForEach(node => Console.Write(node + " "));
+
+            bt.ClearList();
+
+            Console.WriteLine();
+
+            bt.PostOrderRecursive(BST.Root).ForEach(node => Console.Write(node + " "));
+        }
+
+        private static void QueueApp1()
+        {
+            var numbers = new int[] { 3, 5, 8, 2, 4, 6, 1, 7 };
+            var q1 = new DataStructures.Queue.Queue<int>();
+            var q2 = new DataStructures.Queue.Queue<int>(DataStructures.Queue.QueueType.LinkedList);
+
+            foreach (var item in numbers)
+            {
+                Console.WriteLine(item);
+                q1.EnQueue(item);
+                q2.EnQueue(item);
+            }
+            Console.WriteLine($"q1 count : {q1.Count}");
+            Console.WriteLine($"q2 count : {q2.Count}");
+            Console.WriteLine($"q1 peek : {q1.Peek()}");
+            Console.WriteLine($"q2 peek : {q2.Peek()}");
+            Console.WriteLine($"q1 {q1.DeQueue()} has been removed");
+            Console.WriteLine($"q2 {q2.DeQueue()} has been removed");
+            Console.ReadKey();
+        }
+
+        private static void StackApp1()
+        {
+            var charset = new char[] { 'a', 'b', 'c', 'd', 'e' };
+            var stack1 = new DataStructures.Stack.Stack<char>();
+            var stack2 = new DataStructures.Stack.Stack<char>(StackType.LinkedList);
+
+            foreach (var c in charset)
+            {
+                Console.WriteLine(c);
+                stack1.Push(c);
+                stack2.Push(c);
+            }
+            Console.WriteLine("\nPeek");
+            Console.WriteLine($"Stack1: {stack1.Peek()}");
+            Console.WriteLine($"Stack2: {stack2.Peek()}");
+
+
+            Console.WriteLine("\nCount");
+            Console.WriteLine($"Stack1: {stack1.Count}");
+            Console.WriteLine($"Stack2: {stack2.Count}");
+
+            Console.WriteLine("\nPop");
+            Console.WriteLine($"Stack1: {stack1.Pop()}");
+            Console.WriteLine($"Stack2: {stack2.Pop()}");
+
+            Console.ReadKey();
         }
 
         private static void DoublyLinkedListApp3()
