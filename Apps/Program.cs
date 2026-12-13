@@ -1,12 +1,13 @@
-﻿using DataStructures.Stack;
+﻿using DataStructures.Heap;
 using DataStructures.LinkedList.DoublyLinkedList;
 using DataStructures.LinkedList.SinglyLinkedList;
 using DataStructures.Queue;
+using DataStructures.Stack;
+using DataStructures.Tree.Binary_Search_Tree;
+using DataStructures.Tree.Binary_Tree;
 using System;
 using System.Collections;
 using System.Runtime.CompilerServices;
-using DataStructures.Tree.Binary_Tree;
-using DataStructures.Tree.Binary_Search_Tree;
 
 namespace Apps
 {
@@ -20,7 +21,7 @@ namespace Apps
             //SinglyLinkedLİstApp3();
             //SinglyLinkedListApp4();
             //DoublyLinkedListApp1();
-            //DoublyLinkedListApp2();
+            //DoublyLinkedListApp2(); 
             //DoublyLinkedListApp3();
             //StackApp1();
             //QueueApp1();
@@ -31,7 +32,7 @@ namespace Apps
             //BinaryTreeApp5();
             //BinaryTreeApp6();
             //BinaryTreeApp7();
-
+            //BinaryHeapApp1();
 
 
 
@@ -39,8 +40,51 @@ namespace Apps
             // in-fix -> 3+5=8
             // post-fix -> 3 5 + = 8
 
+            var binaryheap1 = new DataStructures
+            .Heap
+            .BinaryHeap<int>(DataStructures.Shared.SortDirection.Descending,
+            new int[] { 54, 45, 36, 27, 29, 18, 21, 11 });
+            foreach (var item in binaryheap1)
+            {
+                Console.Write(item+" ");
+            }
+            Console.WriteLine();
+            var binaryheap2 = new DataStructures
+            .Heap
+            .BinaryHeap<int>(DataStructures.Shared.SortDirection.Ascending,
+            new int[] { 54, 45, 36, 27, 29, 18, 21, 11 });
+            foreach (var item in binaryheap2)
+            {
+                Console.Write(item + " ");
+            }
+            Console.ReadKey();
+
+        }
+
+        private static void BinaryHeapApp1()
+        {
+            var minheap = new DataStructures
+                .Heap
+                .MinHeap<int>(new int[] { 4, 1, 10, 8, 7, 5, 9, 3 });
 
 
+            foreach (var item in minheap)
+            {
+                Console.WriteLine(item);
+            }
+
+
+
+            var maxheap = new DataStructures
+                .Heap
+                .MaxHeap<int>(new int[] { 54, 45, 36, 27, 29, 18, 21, 11 });
+
+            foreach (var item in maxheap)
+            {
+                Console.WriteLine(item);
+            }
+
+            Console.ReadKey();
         }
 
         private static void BinaryTreeApp7()
